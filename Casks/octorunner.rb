@@ -1,6 +1,6 @@
 cask "octorunner" do
-  version "0.13.7"
-  sha256 "fef85e11086f23c291840210202a4f29b19baf75867ebf2ee14153fee1352db3"
+  version "0.13.8"
+  sha256 "48167236a871c7823897ae2741885bab424864b6f6194d22bb7e1178d6604493"
 
   url "https://github.com/loesch-digital/octorunner/releases/download/v#{version}/OctoRunner-#{version}-arm64.zip"
   name "OctoRunner"
