@@ -1,6 +1,6 @@
 cask "octorunner" do
-  version "0.13.8"
-  sha256 "48167236a871c7823897ae2741885bab424864b6f6194d22bb7e1178d6604493"
+  version "0.13.9"
+  sha256 "ebd963166f23cae7f95dd2cc794430e1adda2a99d46cb222a3564aa3064aad29"
 
   url "https://github.com/loesch-digital/octorunner/releases/download/v#{version}/OctoRunner-#{version}-arm64.zip"
   name "OctoRunner"
@@ -14,9 +14,23 @@ cask "octorunner" do
 
   uninstall quit: "io.octorunner.macos"
 
-  zap trash: [
-    "~/Library/Application Support/io.octorunner.macos",
-    "~/Library/Caches/io.octorunner.macos",
-    "~/Library/Preferences/io.octorunner.macos.plist",
-  ]
+  zap launchctl: "io.octorunner.agent.*",
+      trash:     [
+        "~/Library/Application Support/io.octorunner.macos",
+        "~/Library/Application Support/io.octorunner.macos-update",
+        "~/Library/Caches/io.octorunner.macos",
+        "~/Library/LaunchAgents/io.octorunner.agent.*.plist",
+        "~/Library/OctoRunnerWorkspaces",
+        "~/Library/Preferences/io.octorunner.macos.plist",
+      ]
+
+  caveats <<~EOS
+    Background runners keep running and stay registered with GitHub after you
+    uninstall OctoRunner. Remove your runners and sign out in the app first:
+      https://github.com/loesch-digital/octorunner#uninstall
+
+    Uninstalling with --zap stops all background runners, also during a running job.
+    It moves OctoRunner's settings, history, runners and their work folders to the
+    Trash. Registrations on GitHub and tokens in the Keychain stay.
+  EOS
 end
